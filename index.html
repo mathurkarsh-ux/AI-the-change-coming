@@ -1,84 +1,1229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <title>AI & The World: What's Coming 2025–2035</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <style>
-        *, *:before, *:after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        :root {
-            --bg: #020408;
-            --card: #050d18;
-            --card-hover: #071525;
-            --border: rgba(0, 200, 255, 0.12);
-            --border-bright: rgba(0, 200, 255, 0.35);
-            --cyan: #00C8FF;
-            --cyan-dim: rgba(0,200,255,0.15);
-            --magenta: #FF2D78;
-            --gold: #FFD700;
-            --green: #00FF9C;
-            --white: #E8F4FF;
-            --muted: #4a7a99;
-            --dim: #1a3a55;
-            --font-display: 'Orbitron', sans-serif;
-            --font-body: 'Exo 2', sans-serif;
-            --font-mono: 'Share Tech Mono', monospace;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background: var(--bg);
-            color: var(--white);
-            font-family: var(--font-body);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-        #bgCanvas {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-        }
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
-            pointer-events: none;
-            z-index: 1;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: linear-gradient(rgba(0,200,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,255,0.025) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .wrap {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 60px 20px 100px;
-            position: relative;
-            z-index: 2;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>AI & The World — What's Coming 2025–2035</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #020408;
+  --card: #050d18;
+  --card-hover: #071525;
+  --border: rgba(0, 200, 255, 0.12);
+  --border-bright: rgba(0, 200, 255, 0.35);
+  --cyan: #00C8FF;
+  --cyan-dim: rgba(0,200,255,0.15);
+  --magenta: #FF2D78;
+  --gold: #FFD700;
+  --green: #00FF9C;
+  --white: #E8F4FF;
+  --muted: #4a7a99;
+  --dim: #1a3a55;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Exo 2', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── CANVAS BACKGROUND ── */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── SCANLINE OVERLAY ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── GRID OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,200,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 20px 100px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── GLITCH TEXT ── */
+@keyframes glitch1 {
+  0%,100% { clip-path: inset(0 0 95% 0); transform: translate(-3px,0); }
+  20% { clip-path: inset(30% 0 50% 0); transform: translate(3px,0); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(-2px,0); }
+  60% { clip-path: inset(10% 0 80% 0); transform: translate(2px,0); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(-3px,0); }
+}
+@keyframes glitch2 {
+  0%,100% { clip-path: inset(80% 0 0% 0); transform: translate(3px,0); }
+  20% { clip-path: inset(10% 0 70% 0); transform: translate(-3px,0); }
+  40% { clip-path: inset(50% 0 20% 0); transform: translate(3px,0); }
+  60% { clip-path: inset(20% 0 60% 0); transform: translate(-2px,0); }
+  80% { clip-path: inset(60% 0 10% 0); transform: translate(2px,0); }
+}
+
+.glitch-wrap {
+  position: relative;
+  display: inline-block;
+}
+.glitch-wrap::before,
+.glitch-wrap::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+.glitch-wrap::before {
+  color: var(--magenta);
+  animation: glitch1 4s infinite steps(1);
+  opacity: 0.7;
+}
+.glitch-wrap::after {
+  color: var(--cyan);
+  animation: glitch2 4s infinite steps(1);
+  opacity: 0.7;
+}
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  margin-bottom: 72px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-bright);
+  padding: 7px 20px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  background: var(--cyan-dim);
+  position: relative;
+  overflow: hidden;
+}
+.badge::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,200,255,0.2), transparent);
+  animation: shimmer 3s infinite;
+}
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.blink { animation: blink 1s step-end infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 7vw, 60px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.title-main {
+  display: block;
+  color: var(--white);
+  text-shadow: 0 0 40px rgba(0,200,255,0.4), 0 0 80px rgba(0,200,255,0.15);
+}
+
+.title-sub {
+  display: block;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: hueShift 6s linear infinite;
+}
+
+@keyframes hueShift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.subtitle {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── COUNTER ROW ── */
+.counter-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.counter-item {
+  text-align: center;
+}
+.counter-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--cyan);
+  text-shadow: 0 0 20px var(--cyan);
+}
+.counter-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-bright), transparent);
+}
+
+/* ── CARDS ── */
+.cards { display: flex; flex-direction: column; gap: 12px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  opacity: 0;
+  animation: fadeUp 0.6s ease both;
+  cursor: pointer;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 15px var(--accent);
+  transition: box-shadow 0.3s;
+}
+
+.card:hover {
+  background: var(--card-hover);
+  border-color: var(--border-bright);
+  box-shadow: 0 0 30px rgba(0,200,255,0.08), inset 0 0 30px rgba(0,200,255,0.03);
+}
+
+.card:hover::before {
+  box-shadow: 0 0 25px var(--accent), 0 0 50px var(--accent);
+}
+
+/* scan line effect on hover */
+.card::after {
+  content: '';
+  position: absolute;
+  top: -100%; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,200,255,0.4), transparent);
+  transition: none;
+  pointer-events: none;
+}
+.card:hover::after {
+  animation: scanLine 0.8s ease forwards;
+}
+@keyframes scanLine {
+  0% { top: -2%; }
+  100% { top: 102%; }
+}
+
+.card-main {
+  padding: 20px 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.card-left {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: rgba(0,200,255,0.05);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.icon-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--accent-alpha) 0%, transparent 70%);
+}
+
+.rank {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.card-body { flex: 1; min-width: 0; }
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.card-detail {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 14px;
+  font-weight: 300;
+}
+
+/* ── PROBABILITY ── */
+.prob-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.prob-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.prob-pct {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 20px var(--accent);
+}
+
+.bar-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0;
+  width: 20px; height: 100%;
+  background: white;
+  opacity: 0.6;
+  filter: blur(3px);
+}
+
+/* ── EXPANDED CONTENT ── */
+.card-expanded {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  border-top: 0px solid var(--border);
+}
+
+.card.open .card-expanded {
+  max-height: 300px;
+  border-top-width: 1px;
+}
+
+.card-expanded-inner {
+  padding: 18px 22px 18px 88px;
+}
+
+.expanded-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.expanded-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.expanded-list li {
+  display: flex;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.expanded-list li::before {
+  content: '▸';
+  color: var(--accent);
+  flex-shrink: 0;
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.expand-hint {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--dim);
+  text-align: right;
+  padding-right: 4px;
+  margin-top: 6px;
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+}
+.card:hover .expand-hint { color: var(--muted); }
+.card.open .expand-hint { color: var(--accent); }
+
+/* ── AGI SECTION ── */
+.agi-section {
+  margin-top: 80px;
+}
+
+.agi-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.agi-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #7B2FBE;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.agi-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  text-shadow: 0 0 40px rgba(123,47,190,0.6), 0 0 80px rgba(123,47,190,0.2);
+}
+
+.agi-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #9B4FDE;
+  letter-spacing: 0.1em;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-bright), transparent);
+  margin: 36px 0;
+  position: relative;
+}
+.divider::after {
+  content: '◆';
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--cyan);
+  font-size: 10px;
+  background: var(--bg);
+  padding: 0 8px;
+}
+
+.prose-section { margin-bottom: 28px; }
+
+.prose-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.prose-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.prose {
+  font-size: 14px;
+  color: #6a9ab8;
+  line-height: 1.85;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+.prose strong { color: var(--white); font-weight: 600; }
+
+.callout {
+  border-radius: 3px;
+  padding: 18px 22px;
+  border-left: 3px solid;
+  margin: 24px 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: #CCC;
+  line-height: 1.8;
+  background: rgba(255,255,255,0.02);
+  position: relative;
+  overflow: hidden;
+}
+.callout::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-bright), transparent);
+}
+
+/* ── TIMELINE ── */
+.timeline { display: flex; flex-direction: column; gap: 10px; }
+
+.timeline-item {
+  border-radius: 3px;
+  padding: 18px 22px;
+  border: 1px solid;
+  background: rgba(255,255,255,0.02);
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 60%);
+}
+.timeline-item:hover {
+  box-shadow: 0 0 20px rgba(0,200,255,0.06);
+}
+
+.timeline-date {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  flex-shrink: 0;
+  min-width: 100px;
+  letter-spacing: 0.02em;
+}
+
+.timeline-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.timeline-desc {
+  font-size: 13px;
+  color: #5a8aaa;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ── IMPACT GRID ── */
+.impact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .impact-grid { grid-template-columns: 1fr; }
+  .timeline-item { flex-direction: column; gap: 8px; }
+  .timeline-date { min-width: unset; }
+  .card-expanded-inner { padding-left: 22px; }
+}
+
+.impact-card {
+  border-radius: 3px;
+  padding: 20px;
+  border: 1px solid;
+  background: rgba(255,255,255,0.02);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.impact-card:hover {
+  transform: translateY(-3px);
+}
+.impact-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--ic-color);
+  box-shadow: 0 0 12px var(--ic-color);
+}
+
+.impact-heading {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+.impact-desc {
+  font-size: 12.5px;
+  color: #4a7a99;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 80px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  line-height: 2.2;
+  text-transform: uppercase;
+  border-top: 1px solid var(--border);
+  padding-top: 30px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── HUD CORNERS ── */
+.hud-box {
+  position: relative;
+}
+.hud-box::before, .hud-box::after {
+  content: '';
+  position: absolute;
+  width: 12px; height: 12px;
+  border-color: var(--cyan);
+  border-style: solid;
+  opacity: 0.4;
+  z-index: 3;
+}
+.hud-box::before {
+  top: -1px; left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.hud-box::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 2px 2px 0;
+}
+</style>
 </head>
 <body>
-    <canvas id="bgCanvas"></canvas>
-    <div class="wrap">
-        <div class="header">
-            <h1>AI & The World: What's Coming 2025–2035</h1>
-            <p>10 high-probability predictions for how artificial intelligence will reshape daily life, work, and civilization — ranked by likelihood.</p>
-        </div>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge"><span class="blink">▮</span>&nbsp;TRANSMISSION · 2025–2035&nbsp;<span class="blink">▮</span></div>
+    <h1>
+      <span class="title-main">AI &amp; The World</span>
+      <span class="title-sub">
+        <span class="glitch-wrap" data-text="WHAT'S COMING">WHAT'S COMING</span>
+      </span>
+    </h1>
+    <p class="subtitle">10 high-probability predictions for how artificial intelligence will reshape daily life, work, and civilization — ranked by likelihood.</p>
+
+    <div class="counter-row">
+      <div class="counter-item">
+        <div class="counter-num" data-target="10">0</div>
+        <div class="counter-label">Predictions</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num" data-target="2035">0</div>
+        <div class="counter-label">Horizon Year</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num" data-target="82" data-suffix="%">0</div>
+        <div class="counter-label">Avg Probability</div>
+      </div>
     </div>
+  </div>
+
+  <!-- PREDICTION CARDS -->
+  <div class="section-title">// PROBABILITY MATRIX</div>
+  <div class="cards" id="cards"></div>
+
+  <!-- AGI SECTION -->
+  <div class="agi-section">
+
+    <div class="agi-header reveal">
+      <div class="agi-eyebrow">✦ CLASSIFIED BRIEFING · BONUS SECTION</div>
+      <h2 class="agi-title">
+        <span class="glitch-wrap" data-text="WHAT IS AGI?">WHAT IS AGI?</span>
+      </h2>
+      <p class="agi-sub">// Why it matters more than anything else</p>
+    </div>
+
+    <div class="divider reveal"></div>
+
+    <div class="prose-section reveal">
+      <div class="prose-eyebrow" style="color:#7B2FBE;">The Simplest Possible Explanation</div>
+      <p class="prose">Right now, AI is like a really talented <strong>specialist</strong>. Ask it to write, it writes. Ask it to do math, it does math. Ask it to look at an X-ray, it can do that too. But each AI only does the one thing it was trained for.</p>
+      <p class="prose"><strong>AGI — Artificial General Intelligence</strong> — is when an AI can do <strong>ANYTHING a human can do.</strong> Learn a new skill on its own. Solve a problem it has never seen before. Reason. Plan. Adapt. Like a human brain — but potentially much, much faster.</p>
+      <div class="callout" style="border-color:#7B2FBE; background:rgba(123,47,190,0.06);">
+        Think of today's AI as a calculator that's very good at one subject. AGI would be a human-level mind — curious, flexible, and self-improving — operating at the speed of silicon.
+      </div>
+    </div>
+
+    <div class="divider reveal"></div>
+
+    <div class="prose-section reveal">
+      <div class="prose-eyebrow" style="color:#2EC4B6;">When Will AGI Arrive?</div>
+      <div class="timeline">
+        <div class="timeline-item" style="border-color:#FF8C4244;" data-delay="0">
+          <div class="timeline-date" style="color:#FF8C42;">2027–2030</div>
+          <div>
+            <div class="timeline-label">Early Signs</div>
+            <div class="timeline-desc">Some researchers think we're 3–5 years away. AI systems are already surprising their creators with unexpected abilities that weren't programmed.</div>
+          </div>
+        </div>
+        <div class="timeline-item" style="border-color:#06D6A044;" data-delay="100">
+          <div class="timeline-date" style="color:#06D6A0;">2030–2035</div>
+          <div>
+            <div class="timeline-label">Most Likely Window</div>
+            <div class="timeline-desc">The majority of AI scientists believe AGI is more likely in this decade than any other. Preparations are already underway at every major lab.</div>
+          </div>
+        </div>
+        <div class="timeline-item" style="border-color:#118AB244;" data-delay="200">
+          <div class="timeline-date" style="color:#118AB2;">2040+</div>
+          <div>
+            <div class="timeline-label">Conservative View</div>
+            <div class="timeline-desc">Some experts say true AGI is still 15–20 years away. The honest answer: nobody truly knows. But almost everyone agrees — it's coming.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider reveal"></div>
+
+    <div class="prose-section reveal">
+      <div class="prose-eyebrow" style="color:#FF4D4D;">How Will AGI Impact the World?</div>
+      <div class="impact-grid">
+        <div class="impact-card reveal" style="border-color:#06D6A030; --ic-color:#06D6A0;">
+          <div class="impact-heading" style="color:#06D6A0;">🔬 Science at Warp Speed</div>
+          <div class="impact-desc">AGI could run experiments 24/7, read every paper ever written, and find cures for diseases like Alzheimer's in months rather than decades.</div>
+        </div>
+        <div class="impact-card reveal" style="border-color:#FF4D4D30; --ic-color:#FF4D4D;">
+          <div class="impact-heading" style="color:#FF4D4D;">⚠️ Biggest Risk in History</div>
+          <div class="impact-desc">An AGI with goals even slightly misaligned with human values could cause catastrophic harm. This is why thousands of researchers work on AI safety right now.</div>
+        </div>
+        <div class="impact-card reveal" style="border-color:#FFD16630; --ic-color:#FFD166;">
+          <div class="impact-heading" style="color:#FFD166;">💰 Economic Earthquake</div>
+          <div class="impact-desc">AGI could make most human labour optional. That could mean poverty for billions — or abundance for all, depending on how the world shares the gains.</div>
+        </div>
+        <div class="impact-card reveal" style="border-color:#7B2FBE30; --ic-color:#7B2FBE;">
+          <div class="impact-heading" style="color:#7B2FBE;">🌍 A Fork in the Road</div>
+          <div class="impact-desc">If developed carefully and shared openly, AGI could end poverty, reverse climate change, and elevate every human life on Earth. The choice is still ours.</div>
+        </div>
+      </div>
+      <div class="callout" style="border-color:#FF4D4D; background:rgba(255,77,77,0.05); margin-top:20px;">
+        AGI is not science fiction. It is the single most consequential thing humanity may ever build. How we build it — carefully or carelessly — will define the next century.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer reveal">
+    <div style="color:var(--cyan); margin-bottom:8px; font-size:9px; letter-spacing:0.3em;">◆ ◆ ◆</div>
+    Probabilities are informed estimates — not certainties<br>
+    The future depends on choices we make today<br>
+    <span style="color:var(--cyan);">AI &amp; The World · 2025–2035</span>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   PARTICLE CANVAS BACKGROUND
+═══════════════════════════════════════ */
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [], connections = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function randBetween(a, b) { return a + Math.random() * (b - a); }
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = randBetween(0, W);
+    this.y = randBetween(0, H);
+    this.vx = randBetween(-0.2, 0.2);
+    this.vy = randBetween(-0.3, -0.05);
+    this.size = randBetween(1, 2.5);
+    this.alpha = randBetween(0.1, 0.6);
+    this.color = Math.random() > 0.5 ? '0,200,255' : (Math.random() > 0.5 ? '255,45,120' : '0,255,156');
+    this.life = 0;
+    this.maxLife = randBetween(200, 600);
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life++;
+    if (this.life > this.maxLife || this.y < -10) this.reset();
+  }
+  draw() {
+    const fade = this.life < 40 ? this.life / 40 : (this.life > this.maxLife - 40 ? (this.maxLife - this.life) / 40 : 1);
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color}, ${this.alpha * fade})`;
+    ctx.fill();
+    // glow
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color}, ${this.alpha * fade * 0.1})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+let mouseX = -999, mouseY = -999;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(0,200,255,${0.06 * (1 - dist/100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+    // mouse connections
+    const dx = particles[i].x - mouseX;
+    const dy = particles[i].y - mouseY;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 120) {
+      ctx.beginPath();
+      ctx.moveTo(particles[i].x, particles[i].y);
+      ctx.lineTo(mouseX, mouseY);
+      ctx.strokeStyle = `rgba(0,200,255,${0.15 * (1 - dist/120)})`;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+  }
+}
+
+// Floating data streams
+class DataStream {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = randBetween(0, W);
+    this.y = randBetween(-200, H);
+    this.speed = randBetween(0.5, 2);
+    this.chars = [];
+    this.length = Math.floor(randBetween(5, 20));
+    this.interval = 0;
+    for (let i = 0; i < this.length; i++) {
+      this.chars.push(Math.random() > 0.5 ? String.fromCharCode(0x30A0 + Math.floor(Math.random()*96)) : Math.floor(Math.random()*10).toString());
+    }
+    this.alpha = randBetween(0.03, 0.12);
+  }
+  update() {
+    this.y += this.speed;
+    this.interval++;
+    if (this.interval % 10 === 0) {
+      this.chars.shift();
+      this.chars.push(Math.random() > 0.5 ? String.fromCharCode(0x30A0 + Math.floor(Math.random()*96)) : Math.floor(Math.random()*10).toString());
+    }
+    if (this.y > H + 200) this.reset();
+  }
+  draw() {
+    ctx.font = '12px Share Tech Mono, monospace';
+    this.chars.forEach((c, i) => {
+      const brightness = i === this.chars.length - 1 ? 1 : i / this.chars.length;
+      ctx.fillStyle = `rgba(0,200,255,${this.alpha * brightness})`;
+      ctx.fillText(c, this.x, this.y - i * 14);
+    });
+  }
+}
+
+const streams = [];
+for (let i = 0; i < 18; i++) streams.push(new DataStream());
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  drawConnections();
+  particles.forEach(p => { p.update(); p.draw(); });
+  streams.forEach(s => { s.update(); s.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ═══════════════════════════════════════
+   PREDICTION CARDS DATA
+═══════════════════════════════════════ */
+const predictions = [
+  {
+    rank:1, pct:95, color:"#FF4D4D", icon:"💼", tag:"Work & Economy",
+    title:"Most white-collar jobs will change dramatically",
+    detail:"Lawyers, accountants, doctors, analysts, coders — AI won't replace them overnight, but it will handle 50–70% of their daily tasks. 2 people will do what 10 used to.",
+    insights:["Knowledge workers will need to become AI orchestrators, not just doers","Salaries for those who adapt effectively will rise sharply","New roles: AI Auditor, Prompt Engineer, Human Liaison emerge as high-demand careers"]
+  },
+  {
+    rank:2, pct:93, color:"#EF476F", icon:"🎭", tag:"Media & Truth",
+    title:"Fake content will be impossible to tell apart from real",
+    detail:"Videos, voices, articles, and images generated by AI will be indistinguishable from reality. Trust in media will hit an all-time low. Verification tools become essential.",
+    insights:["Cryptographic signing of authentic content becomes standard practice","'Proof of human' credentials emerge as a new industry","Governments mandate AI disclosure labels — enforcement remains nearly impossible"]
+  },
+  {
+    rank:3, pct:88, color:"#FF8C42", icon:"🏥", tag:"Healthcare",
+    title:"AI doctors will be available to everyone, everywhere",
+    detail:"A person in a rural village in Africa or India will have access to a doctor-level AI on their phone. It will diagnose, suggest treatment, and flag emergencies — free or near-free.",
+    insights:["Early detection of cancer and rare diseases improves dramatically","Medical AI reduces global health inequality faster than any policy ever could","Physical doctors shift toward complex surgery, empathy, and edge cases"]
+  },
+  {
+    rank:4, pct:87, color:"#E63946", icon:"⚖️", tag:"Government & Law",
+    title:"Governments will scramble to regulate AI — mostly too late",
+    detail:"Laws will be passed in panic after major incidents — a financial crash caused by AI trading, a deepfake political scandal, or mass job displacement in a single sector.",
+    insights:["The EU's AI Act becomes the global benchmark (flawed as it is)","China and the US compete for AI governance dominance internationally","A major AI-related scandal triggers the first international AI treaty attempt"]
+  },
+  {
+    rank:5, pct:85, color:"#FFD166", icon:"🎓", tag:"Education",
+    title:"Students will learn in a completely different way",
+    detail:"AI tutors replace one-size-fits-all education. Every child gets a personal teacher that adapts to how fast they learn, what confuses them, and what excites them.",
+    insights:["Standardised testing becomes increasingly irrelevant and contested","Homeschooling with AI tutors surges as quality rivals elite private schools","Traditional universities must radically transform or face steep decline"]
+  },
+  {
+    rank:6, pct:82, color:"#06D6A0", icon:"🏛️", tag:"Power & Politics",
+    title:"A handful of AI companies will control enormous power",
+    detail:"3–5 companies will own the AI systems that run most of the world's work, decisions, and information. This concentration of power becomes the defining political issue of the decade.",
+    insights:["AI becomes more strategically valuable than oil or nuclear weapons","Antitrust cases against AI giants dwarf the Microsoft and Google cases","Some nations nationalise AI infrastructure as a matter of sovereignty"]
+  },
+  {
+    rank:7, pct:80, color:"#118AB2", icon:"🚀", tag:"New Opportunities",
+    title:"Millions of new jobs will be created that don't exist today",
+    detail:"Just as the internet created social media managers and app developers, AI will birth entirely new roles — AI trainers, prompt engineers, AI ethicists, and jobs we can't name yet.",
+    insights:["The transition period (2025–2030) will be painful for displaced workers","Countries that invest in retraining will outperform those that don't","Entirely new creative and technical hybrid roles become the most valued"]
+  },
+  {
+    rank:8, pct:78, color:"#2EC4B6", icon:"🤖", tag:"Personal Life",
+    title:"Personal AI will know you better than you know yourself",
+    detail:"Your AI will remember every conversation, preference, health data, and habit. It will predict what you need before you ask. Privacy becomes a luxury for the rich.",
+    insights:["Relationships with AI assistants blur the line between tool and companion","Data sovereignty becomes a major civil rights issue of the 2030s","Wealthy individuals pay premium for fully private, self-hosted AI systems"]
+  },
+  {
+    rank:9, pct:75, color:"#7B2FBE", icon:"💊", tag:"Science & Medicine",
+    title:"Drug discovery will speed up by 10x",
+    detail:"AI will design and test molecules faster than any lab. Diseases that took decades to find treatments for — like Alzheimer's — may see real breakthroughs within 10 years.",
+    insights:["AlphaFold-style breakthroughs extend to drug design and protein engineering","Clinical trial timelines compress as AI simulates biological outcomes","First fully AI-designed drug receives regulatory approval before 2030"]
+  },
+  {
+    rank:10, pct:62, color:"#F7B731", icon:"🌆", tag:"Society & Governance",
+    title:"A major city will run most services on AI",
+    detail:"Traffic, power grids, hospitals, tax collection, and public transport — at least one nation or major city will hand over most operational decisions to AI systems within 10 years.",
+    insights:["Singapore and Dubai are leading candidates for first AI-governed city","Public resistance emerges when AI decisions affect housing or policing","A high-profile AI governance failure triggers global policy debate"]
+  }
+];
+
+function probLabel(p) {
+  if (p >= 90) return "ALMOST CERTAIN";
+  if (p >= 80) return "VERY LIKELY";
+  if (p >= 70) return "LIKELY";
+  if (p >= 60) return "PROBABLE";
+  return "POSSIBLE";
+}
+
+const container = document.getElementById('cards');
+
+predictions.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.cssText = `--accent:${p.color}; --accent-alpha:${p.color}22; animation-delay:${i*80}ms;`;
+
+  const insightItems = p.insights.map(ins => `<li>${ins}</li>`).join('');
+
+  card.innerHTML = `
+    <div class="card-main">
+      <div class="card-left">
+        <div class="icon-box">${p.icon}</div>
+        <div class="rank">#${p.rank}</div>
+      </div>
+      <div class="card-body">
+        <div class="tag" style="color:${p.color};background:${p.color}15;border-color:${p.color}33">${p.tag}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-detail">${p.detail}</div>
+        <div class="prob-row">
+          <span class="prob-label">${probLabel(p.pct)}</span>
+          <span class="prob-pct" style="color:${p.color}">${p.pct}%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" data-pct="${p.pct}" style="background:linear-gradient(90deg,${p.color}88,${p.color});box-shadow:0 0 10px ${p.color}66;"></div>
+        </div>
+        <div class="expand-hint">[ TAP TO SEE ANALYST INSIGHTS ]</div>
+      </div>
+    </div>
+    <div class="card-expanded" style="border-color:${p.color}22">
+      <div class="card-expanded-inner">
+        <div class="expanded-label" style="color:${p.color}">// ANALYST INSIGHTS</div>
+        <ul class="expanded-list">${insightItems}</ul>
+      </div>
+    </div>`;
+
+  card.addEventListener('click', () => {
+    const wasOpen = card.classList.contains('open');
+    document.querySelectorAll('.card.open').forEach(c => {
+      c.classList.remove('open');
+      c.querySelector('.expand-hint').textContent = '[ TAP TO SEE ANALYST INSIGHTS ]';
+    });
+    if (!wasOpen) {
+      card.classList.add('open');
+      card.querySelector('.expand-hint').textContent = '[ TAP TO COLLAPSE ]';
+    }
+  });
+
+  container.appendChild(card);
+});
+
+/* ═══════════════════════════════════════
+   ANIMATE BARS (Intersection Observer)
+═══════════════════════════════════════ */
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.querySelectorAll('.bar-fill').forEach(el => {
+          el.style.width = el.dataset.pct + '%';
+        });
+      }, 200);
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card').forEach(card => barObserver.observe(card));
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ═══════════════════════════════════════
+   ANIMATED COUNTERS
+═══════════════════════════════════════ */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 2000;
+  const start = performance.now();
+  const startVal = el.dataset.start ? parseInt(el.dataset.start) : 0;
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(startVal + (target - startVal) * eased);
+    el.textContent = current.toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+/* ═══════════════════════════════════════
+   TYPING CURSOR on subtitle
+═══════════════════════════════════════ */
+const subtitle = document.querySelector('.subtitle');
+const fullText = subtitle.textContent.trim();
+subtitle.textContent = '';
+subtitle.style.borderRight = '2px solid rgba(0,200,255,0.7)';
+
+let si = 0;
+function typeSubtitle() {
+  if (si < fullText.length) {
+    subtitle.textContent += fullText[si++];
+    setTimeout(typeSubtitle, 18 + Math.random() * 20);
+  } else {
+    setTimeout(() => { subtitle.style.borderRight = 'none'; }, 800);
+  }
+}
+setTimeout(typeSubtitle, 1200);
+
+</script>
 </body>
 </html>
